@@ -1,0 +1,29 @@
+# Credentials: commit only explicit configuration templates
+.env
+.env.*
+!.env.example
+!**/.env.example
+!**/.env.local.example
+*.pem
+*.key
+
+# Dependencies and generated build files
+.venv/
+venv/
+node_modules/
+.next/
+out/
+__pycache__/
+.pytest_cache/
+*.py[cod]
+*.tsbuildinfo
+next-env.d.ts
+
+# Private datasets, generated reports, and runtime artifacts
+/runs/
+/work/
+*.log
+*.before-repair
+*.bak
+.DS_Store
+Thumbs.db

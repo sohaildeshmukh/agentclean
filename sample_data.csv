@@ -1,0 +1,9 @@
+order_id,customer_name,order_date,region,quantity,unit_price,notes
+1001,  Asha Patel  ,2025/01/14,West,2,19.99,  first order
+1002,Rohan Mehta,14-02-2025,South,1,45.00,repeat customer
+1003,Mira Shah,2025-02-28,West,,12.50,missing quantity
+1003,Mira Shah,2025-02-28,West,,12.50,missing quantity
+1004, Dev Kumar ,03/05/2025,North,3,8.25, gift order 
+1005,Leena Rao,2025-05-11,East,5,7.50,
+1006,Arjun Das,2025-06-02,South,2,32.00,priority
+1007,  Nina Iyer,2025-07-19,West,1,120.00, check address 

@@ -1,0 +1,7 @@
+"use client";
+import {Activity,Check,RotateCcw,TriangleAlert,LoaderCircle} from "lucide-react";
+import {Trace} from "@/lib/types";
+export default function AgentTrace({events,running}:{events:Trace[];running:boolean}){
+ return <aside className="trace-panel"><div className="trace-title"><Activity size={16}/><h2>Agent activity</h2>{running&&<span className="live-dot"/>}</div><p className="small-text muted">Actual backend events. Graph orchestration with deterministic tools; no LLM calls.</p>{!events.length?<div className="trace-empty">Execution events appear when you start a run. No simulated activity is shown.</div>:<ol className="timeline">{events.map((event,i)=><li key={i} className={"event "+event.status}><span className="event-icon">{event.status==="running"?<LoaderCircle size={12}/>:event.status==="retry"?<RotateCcw size={12}/>:["failed","warning"].includes(event.status)?<TriangleAlert size={12}/>:<Check size={12}/>}</span><details><summary><strong>{event.agent}</strong><span>{event.status}{event.attempt?" · attempt "+event.attempt:""}{event.duration_ms!=null?" · "+event.duration_ms+" ms":""}</span></summary><p>{event.message}</p>{event.operation&&<code>{event.operation}</code>}</details></li>)}</ol>}<div className="trace-footnote">Stage durations are measured by the backend. Candidate output is committed only after verification. Older reports may lack timing data.</div></aside>;
+}
+

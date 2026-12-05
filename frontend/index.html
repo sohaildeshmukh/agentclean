@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f5f7fb"><title>AI Agent Clean 1.0 — Data quality workspace</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <a class="brand" href="#"><span class="brand-mark">✳</span><span>AI Agent Clean 1.0<small>SAFE DATA STANDARDIZATION</small></span></a>
+      <div class="side-label">WORKSPACE</div><a class="nav active" href="#workspace"><span>▦</span> Data workspace</a>
+      <a class="nav" href="#quality"><span>◷</span> Quality report</a><a class="nav" href="#agents"><span>⌘</span> Agent activity</a>
+      <div class="side-bottom"><div class="side-label">ABOUT THIS MVP</div><p>Transparent data cleaning with deterministic profiling and approved transformations.</p><div class="version"><span class="dot"></span> Local processing · v0.1</div></div>
+    </aside>
+    <main id="workspace">
+      <header class="topbar"><div><span class="crumb">Workspace</span><span class="slash">/</span><strong>Data preparation</strong></div><span class="local-pill" id="storage-badge"><i></i> Checking storage…</span></header>
+      <section class="intro"><div><div class="eyebrow">DATA PREPARATION WORKSPACE</div><h1>Make your data<br><span>analysis-ready.</span></h1><p>Upload a dataset to uncover quality issues, apply safe standardization, and export a clean result.</p></div><div class="intro-art"><div class="art-grid"></div><div class="art-card"><span class="art-spark">✳</span><b>Data quality</b><span>See what needs attention</span><div class="art-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div></section>
+      <section class="upload-card" id="upload-card"><div class="section-head"><div class="step">01</div><div><h2>Bring in your dataset</h2><p>CSV or Excel workbook · up to 15 MB</p></div></div><label class="dropzone" id="dropzone"><input type="file" id="file-input" accept=".csv,.xlsx"><span class="upload-icon">↑</span><b>Drop a file here or <em>browse files</em></b><small>Stored in this session or your private Supabase bucket</small></label><button id="sample-btn" class="sample-link">Try the sample dataset <span>→</span></button><div class="error" id="error" hidden></div></section>
+      <section id="dashboard" hidden>
+        <div class="dataset-row"><div><div class="eyebrow">CURRENT DATASET</div><h2 id="dataset-name">Dataset</h2></div><button id="replace-btn" class="button secondary">↑ Replace dataset</button></div>
+        <div class="metrics" id="metrics"></div>
+        <div class="content-grid">
+          <section class="panel" id="quality"><div class="panel-head"><div><div class="eyebrow">DATA QUALITY</div><h2>Column profile</h2></div><span class="badge">DETERMINISTIC</span></div><div id="quality-chart" class="quality-chart"></div><div class="chart-legend"><span><i class="legend-before"></i> Before</span><span><i class="legend-after"></i> After</span></div><div class="table-wrap"><table id="profile-table"><thead><tr><th>Column</th><th>Detected type</th><th>Missing</th><th>Unique</th><th>Duplicate values</th><th>Example values</th></tr></thead><tbody></tbody></table></div><div class="distribution-heading">NUMERIC DISTRIBUTIONS</div><div id="distributions" class="distributions"></div></section>
+          <section class="panel clean-panel"><div class="panel-head"><div><div class="eyebrow">SAFE STANDARDIZATION</div><h2>Choose your cleanup</h2></div><span class="step muted">02</span></div><p class="panel-desc">Describe your goal or select safe operations. Unknown instructions never become executable code.</p>
+<label class="field-label" for="goal">Cleaning goal (optional)</label><textarea id="goal" maxlength="500" rows="2" placeholder="For example: trim whitespace and remove duplicates"></textarea><small class="field-help">Recognized requests: dates, trim/whitespace, duplicates, missing median, drop missing, outliers.</small>
+            <label class="option"><input type="checkbox" id="duplicates" checked><span><b>Remove duplicate rows</b><small>Keep the first copy of exact matches</small></span></label>
+            <label class="option"><input type="checkbox" id="trim" checked><span><b>Trim text whitespace</b><small>Clean leading and trailing spaces</small></span></label>
+            <label class="option"><input type="checkbox" id="dates" checked><span><b>Standardize date columns</b><small>Normalize recognizable date/time fields</small></span></label><label class="field-label" for="date-format">Output date format</label><select id="date-format"><option>YYYY-MM-DD</option><option>MM/DD/YYYY</option><option>DD/MM/YYYY</option></select>
+            <label class="option"><input type="checkbox" id="numeric" checked><span><b>Convert high-confidence numbers</b><small>Use numeric type when at least 90% of values parse</small></span></label>
+            <label class="option"><input type="checkbox" id="outliers"><span><b>Cap numeric outliers</b><small>Optional 1.5×IQR limits; review values before use</small></span></label>
+            <label class="field-label" for="missing">Missing values</label><select id="missing"><option value="keep">Keep as-is</option><option value="drop_rows">Drop rows with missing values</option><option value="fill_numeric_median">Fill numeric values with median</option></select>
+            <button id="clean-btn" class="button primary">✳ &nbsp; Run standardization</button><p class="safe-note">Only approved, predictable operations run on your data.</p>
+          </section>
+        </div>
+        <div class="content-grid lower-grid">
+          <section class="panel" id="agents"><div class="panel-head"><div><div class="eyebrow">ORCHESTRATION TRACE</div><h2>Agent activity</h2></div><span id="run-state" class="status-chip">READY</span></div><div id="trace" class="trace empty-trace"><span>◌</span> Run standardization to see the agent trace.</div></section>
+          <section class="panel"><div class="panel-head"><div><div class="eyebrow">BENCHMARK</div><h2>Method comparison</h2></div><span class="badge" id="benchmark-status">READY</span></div><p class="benchmark-copy">Runs a fixed, synthetic dataset with known expected results. The direct LLM baseline runs only when you configure an OpenAI model in the private backend environment.</p><button id="benchmark-btn" class="button secondary small">Run reproducible benchmark</button><pre id="benchmark-results" class="benchmark-results" hidden></pre></section>
+        </div>
+        <section class="panel history-panel"><div class="panel-head"><div><div class="eyebrow">PERSISTED JOBS</div><h2>Recent dataset activity</h2></div><span class="badge" id="history-mode">SESSION</span></div><div id="job-history" class="job-history"><span class="preview-note">No recent jobs yet.</span></div></section>
+        <section class="panel preview-panel"><div class="panel-head"><div><div class="eyebrow">RESULT PREVIEW</div><h2 id="preview-title">Original data</h2></div><div class="preview-actions"><div class="toggle"><button class="selected" data-view="original">Before</button><button data-view="cleaned" id="after-tab" disabled>After</button></div><button id="export-csv" class="button primary small" disabled>↓ Export cleaned CSV</button><button id="export-xlsx" class="button secondary small" disabled>↓ XLSX</button></div></div><div class="table-wrap preview-wrap"><table id="preview-table"></table></div><div id="preview-note" class="preview-note">Showing up to 30 rows in the preview.</div></section>
+      </section>
+      <footer><span>AI AGENT CLEAN 1.0 · FINAL YEAR PROJECT MVP</span><span>Deterministic by design</span></footer>
+    </main>
+  </div><script src="/app.js"></script>
+</body></html>
